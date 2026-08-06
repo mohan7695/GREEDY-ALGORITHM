@@ -1,0 +1,22 @@
+class Solution {
+    public int smallestNumber(int n, int t) {
+        int k = n;
+
+        while (n != 0) {
+            int sum = 1;
+
+            while (n > 0) {
+                int d = n % 10;
+
+                sum *= d;
+                n /= 10;
+            }
+
+            if (sum % t == 0) {
+                return k;
+            }
+            n = ++k;
+        }
+        return -1;
+    }
+}
